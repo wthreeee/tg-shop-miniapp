@@ -11,9 +11,11 @@ export type Product = {
   /** Например «250 г» или «1 шт» */
   unit: string;
   price: number;
-  /** Эмодзи и цвет плитки вместо фотографий в демо */
+  /** Эмодзи и цвет плитки, если нет фотографии */
   emoji: string;
   color: string;
+  /** URL фотографии товара (например /photos/cappuccino.jpg). Приоритетнее emoji */
+  photo?: string;
   inStock: boolean;
 };
 

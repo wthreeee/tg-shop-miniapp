@@ -31,6 +31,7 @@ export function openDatabase(path: string) {
       unit        TEXT    NOT NULL,
       price       INTEGER NOT NULL,
       emoji       TEXT    NOT NULL DEFAULT '',
+      photo       TEXT    NOT NULL DEFAULT '',
       color       TEXT    NOT NULL DEFAULT '#eeeeee',
       in_stock    INTEGER NOT NULL DEFAULT 1
     );
@@ -68,6 +69,7 @@ export function openDatabase(path: string) {
     unit: String(r.unit),
     price: Number(r.price),
     emoji: String(r.emoji),
+    photo: String(r.photo ?? ''),
     color: String(r.color),
     inStock: Boolean(r.in_stock)
   });
@@ -157,10 +159,10 @@ function seedIfEmpty(db: DatabaseSync) {
   seedCategories.forEach((c, i) => insertCategory.run(c.id, c.name, i));
 
   const insertProduct = db.prepare(
-    `INSERT INTO products (category_id, name, description, unit, price, emoji, color, in_stock)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO products (category_id, name, description, unit, price, emoji, photo, color, in_stock)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
   for (const p of seedProducts) {
-    insertProduct.run(p.categoryId, p.name, p.description, p.unit, p.price, p.emoji, p.color, Number(p.inStock));
+    insertProduct.run(p.categoryId, p.name, p.description, p.unit, p.price, p.emoji, p.photo ?? '', p.color, Number(p.inStock));
   }
 }

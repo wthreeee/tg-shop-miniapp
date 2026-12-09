@@ -30,7 +30,7 @@ export function CartView({ me, cart, onOrdered, onBrowse }: Props) {
         {cart.lines.map(({ product, qty }) => (
           <li key={product.id} className='line'>
             <span className='line__image' style={{ background: product.color }}>
-              {product.emoji}
+              {product.photo ? <img src={product.photo} alt='' /> : product.emoji}
             </span>
             <span className='line__info'>
               <span className='line__name'>{product.name}</span>

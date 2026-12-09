@@ -54,7 +54,7 @@ function ProductTile({ product, qty, cart, onOpen }: { product: Product; qty: nu
   return (
     <article className={`tile ${product.inStock ? '' : 'tile_disabled'}`}>
       <button className='tile__image' style={{ background: product.color }} onClick={onOpen} aria-label={product.name}>
-        <span>{product.emoji}</span>
+        {product.photo ? <img src={product.photo} alt={product.name} loading='lazy' /> : <span>{product.emoji}</span>}
         {qty > 0 && <span className='tile__badge'>{qty}</span>}
       </button>
       <button className='tile__info' onClick={onOpen}>
@@ -107,7 +107,7 @@ function ProductSheet({ product, qty, cart, onClose }: { product: Product; qty: 
     <div className='sheet-backdrop' onClick={onClose}>
       <div className='sheet' role='dialog' aria-label={product.name} onClick={(e) => e.stopPropagation()}>
         <div className='sheet__image' style={{ background: product.color }}>
-          {product.emoji}
+          {product.photo ? <img src={product.photo} alt={product.name} /> : product.emoji}
         </div>
         <h2>{product.name}</h2>
         <p className='sheet__unit'>

@@ -18,6 +18,7 @@ export type Product = {
   price: number;
   emoji: string;
   color: string;
+  photo?: string;
   inStock: boolean;
 };
 export type Catalog = { categories: Category[]; products: Product[] };
